@@ -22,10 +22,17 @@ export interface User {
 
 export async function searchNeynarUsers(query: string): Promise<User[]> {
   try {
+    // Sanitize username for Neynar API: lowercase, no special chars except hyphens
+    const sanitizedQuery = query.toLowerCase().replace(/[^a-z0-9-]/g, '');
+
+    if (!sanitizedQuery) {
+      return [];
+    }
+
     // Since search endpoint requires paid plan, try lookup by username instead
     // This is available on free tier
     const response = await fetch(
-      `https://api.neynar.com/v2/farcaster/user/by_username?username=${encodeURIComponent(query)}`,
+      `https://api.neynar.com/v2/farcaster/user/by_username?username=${encodeURIComponent(sanitizedQuery)}`,
       {
         headers: {
           'x-api-key': NEYNAR_API_KEY!,
@@ -36,7 +43,7 @@ export async function searchNeynarUsers(query: string): Promise<User[]> {
 
     if (!response.ok) {
       // If exact username match fails, return empty array instead of throwing
-      console.log(`Username lookup failed for "${query}": ${response.status} ${response.statusText}`);
+      console.log(`Username lookup failed for "${sanitizedQuery}": ${response.status} ${response.statusText}`);
       return [];
     }
 
