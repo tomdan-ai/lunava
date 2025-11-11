@@ -60,270 +60,307 @@ export async function GET(request: NextRequest) {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            padding: '60px',
+            position: 'relative',
+            fontFamily: 'serif',
+            background: '#f5f1eb',
+            padding: '40px',
           }}
         >
+          {/* Watermark background */}
+          <img
+            src={user.pfp_url}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              opacity: 0.06,
+              filter: 'blur(8px) grayscale(100%)',
+            }}
+          />
+
+          {/* Main certificate container */}
           <div
             style={{
+              position: 'relative',
+              zIndex: 10,
+              width: '700px',
+              background: '#faf8f3',
+              border: '20px solid #d4af37',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+              padding: '60px 50px',
+              textAlign: 'center',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              background: 'rgba(255, 255, 255, 0.95)',
-              borderRadius: '32px',
-              padding: '60px',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid rgba(255, 255, 255, 0.3)',
-              maxWidth: '600px',
-              width: '100%',
             }}
           >
+            {/* Inner decorative border */}
             <div
               style={{
-                width: '160px',
-                height: '160px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
-                padding: '6px',
+                position: 'absolute',
+                inset: '24px',
+                border: '2px solid #d4af37',
+                pointerEvents: 'none',
+              }}
+            />
+
+            {/* Top ornament */}
+            <div
+              style={{
+                fontSize: '28px',
+                color: '#8b7355',
+                marginBottom: '20px',
+                letterSpacing: '8px',
+              }}
+            >
+              ✦ ✦ ✦
+            </div>
+
+            {/* Title */}
+            <div
+              style={{
+                fontSize: '32px',
+                fontWeight: 'bold',
+                color: '#2d5016',
+                textTransform: 'uppercase',
+                letterSpacing: '3px',
+                marginBottom: '8px',
+              }}
+            >
+              Certificate of Profile
+            </div>
+
+            {/* Subtitle */}
+            <div
+              style={{
+                fontSize: '16px',
+                color: '#6b5d52',
+                letterSpacing: '2px',
                 marginBottom: '32px',
+                fontStyle: 'italic',
+              }}
+            >
+              Farcaster Identity
+            </div>
+
+            {/* Divider line */}
+            <div
+              style={{
+                width: '80%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, #8b7355, transparent)',
+                marginBottom: '36px',
+              }}
+            />
+
+            {/* Profile image in circular frame */}
+            <div
+              style={{
+                width: '140px',
+                height: '140px',
+                borderRadius: '50%',
+                border: '6px solid #8b7355',
+                background: '#e8ddd2',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                marginBottom: '32px',
+                boxShadow: '0 8px 16px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1)',
+                overflow: 'hidden',
               }}
             >
               <img
                 src={user.pfp_url}
-                alt={user.username}
                 style={{
-                  width: '148px',
-                  height: '148px',
+                  width: '100%',
+                  height: '100%',
                   borderRadius: '50%',
                   objectFit: 'cover',
                 }}
               />
             </div>
 
+            {/* Name */}
             <div
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                textAlign: 'center',
-                marginBottom: '32px',
+                fontSize: '42px',
+                fontWeight: 'bold',
+                color: '#1a1a1a',
+                marginBottom: '6px',
+                letterSpacing: '1px',
               }}
             >
-              <h1
-                style={{
-                  fontSize: '48px',
-                  fontWeight: 'bold',
-                  color: '#1f2937',
-                  margin: '0 0 8px 0',
-                  lineHeight: '1.2',
-                }}
-              >
-                {user.display_name || user.username}
-              </h1>
-              
-              <p
-                style={{
-                  fontSize: '28px',
-                  color: '#8b5cf6',
-                  fontWeight: '600',
-                  margin: '0 0 16px 0',
-                }}
-              >
-                @{user.username}
-              </p>
-              
-              <div
-                style={{
-                  background: '#f3f4f6',
-                  borderRadius: '20px',
-                  padding: '8px 16px',
-                  fontSize: '18px',
-                  color: '#6b7280',
-                  fontWeight: '500',
-                }}
-              >
-                FID: {user.fid}
-              </div>
+              {user.display_name || user.username}
             </div>
 
+            {/* Username */}
+            <div
+              style={{
+                fontSize: '24px',
+                color: '#2d5016',
+                marginBottom: '24px',
+                letterSpacing: '2px',
+              }}
+            >
+              @{user.username}
+            </div>
+
+            {/* FID Badge */}
+            <div
+              style={{
+                background: '#e8ddd2',
+                border: '2px solid #8b7355',
+                borderRadius: '6px',
+                padding: '8px 24px',
+                fontSize: '18px',
+                color: '#6b5d52',
+                marginBottom: '28px',
+                letterSpacing: '1px',
+                fontWeight: '600',
+              }}
+            >
+              FID #{user.fid}
+            </div>
+
+            {/* Bio */}
             {user.profile?.bio?.text && (
-              <p
+              <div
                 style={{
-                  fontSize: '22px',
-                  color: '#4b5563',
-                  textAlign: 'center',
+                  fontSize: '18px',
+                  color: '#6b5d52',
                   lineHeight: '1.6',
-                  margin: '0 0 32px 0',
-                  maxWidth: '480px',
+                  marginBottom: '32px',
+                  fontStyle: 'italic',
+                  maxWidth: '500px',
                 }}
               >
-                {user.profile.bio.text.length > 120 
-                  ? user.profile.bio.text.substring(0, 120) + '...' 
-                  : user.profile.bio.text}
-              </p>
+                "{user.profile.bio.text.length > 100 
+                  ? user.profile.bio.text.substring(0, 100) + '...' 
+                  : user.profile.bio.text}"
+              </div>
             )}
 
+            {/* Stats section */}
             <div
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: '48px',
-                marginBottom: '32px',
+                justifyContent: 'space-around',
+                width: '100%',
+                padding: '24px 0',
+                borderTop: '1px solid #8b7355',
+                borderBottom: '1px solid #8b7355',
+                marginBottom: '28px',
+                gap: '40px',
               }}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                }}
-              >
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <div
                   style={{
                     fontSize: '36px',
                     fontWeight: 'bold',
-                    color: '#1f2937',
-                    margin: '0',
+                    color: '#1a1a1a',
+                    marginBottom: '6px',
                   }}
                 >
                   {formatNumber(user.follower_count || 0)}
                 </div>
                 <div
                   style={{
-                    fontSize: '16px',
-                    color: '#6b7280',
+                    fontSize: '14px',
+                    color: '#6b5d52',
                     textTransform: 'uppercase',
-                    letterSpacing: '1px',
+                    letterSpacing: '2px',
                     fontWeight: '600',
                   }}
                 >
-                  FOLLOWERS
+                  Followers
                 </div>
               </div>
-
               {user.following_count && (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <div
                     style={{
                       fontSize: '36px',
                       fontWeight: 'bold',
-                      color: '#1f2937',
-                      margin: '0',
+                      color: '#1a1a1a',
+                      marginBottom: '6px',
                     }}
                   >
                     {formatNumber(user.following_count)}
                   </div>
                   <div
                     style={{
-                      fontSize: '16px',
-                      color: '#6b7280',
+                      fontSize: '14px',
+                      color: '#6b5d52',
                       textTransform: 'uppercase',
-                      letterSpacing: '1px',
+                      letterSpacing: '2px',
                       fontWeight: '600',
                     }}
                   >
-                    FOLLOWING
+                    Following
                   </div>
                 </div>
               )}
             </div>
 
+            {/* Verified badges */}
             {user.verified_addresses && (
               <div
                 style={{
                   display: 'flex',
-                  gap: '12px',
-                  marginBottom: '24px',
+                  gap: '16px',
+                  justifyContent: 'center',
+                  marginBottom: '28px',
+                  flexWrap: 'wrap',
                 }}
               >
                 {user.verified_addresses.eth_addresses && user.verified_addresses.eth_addresses.length > 0 && (
                   <div
                     style={{
-                      background: '#dbeafe',
-                      color: '#1e40af',
-                      padding: '8px 16px',
+                      background: '#e8ddd2',
+                      border: '2px solid #8b7355',
+                      color: '#1a1a1a',
+                      padding: '8px 20px',
                       borderRadius: '20px',
-                      fontSize: '16px',
+                      fontSize: '14px',
                       fontWeight: '600',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
+                      letterSpacing: '1px',
                     }}
                   >
-                    <div
-                      style={{
-                        width: '8px',
-                        height: '8px',
-                        background: '#3b82f6',
-                        borderRadius: '50%',
-                      }}
-                    />
-                    ETH
+                    ✓ ETH
                   </div>
                 )}
                 {user.verified_addresses.sol_addresses && user.verified_addresses.sol_addresses.length > 0 && (
                   <div
                     style={{
-                      background: '#ede9fe',
-                      color: '#7c2d12',
-                      padding: '8px 16px',
+                      background: '#e8ddd2',
+                      border: '2px solid #8b7355',
+                      color: '#1a1a1a',
+                      padding: '8px 20px',
                       borderRadius: '20px',
-                      fontSize: '16px',
+                      fontSize: '14px',
                       fontWeight: '600',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
+                      letterSpacing: '1px',
                     }}
                   >
-                    <div
-                      style={{
-                        width: '8px',
-                        height: '8px',
-                        background: '#a855f7',
-                        borderRadius: '50%',
-                      }}
-                    />
-                    SOL
+                    ✓ SOL
                   </div>
                 )}
               </div>
             )}
-          </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              marginTop: '32px',
-              gap: '12px',
-            }}
-          >
+            {/* Bottom ornament */}
             <div
               style={{
-                width: '24px',
-                height: '24px',
-                background: '#8b5cf6',
-                borderRadius: '4px',
-              }}
-            />
-            <span
-              style={{
-                color: 'rgba(255, 255, 255, 0.9)',
-                fontSize: '20px',
-                fontWeight: '600',
+                fontSize: '28px',
+                color: '#8b7355',
+                letterSpacing: '8px',
               }}
             >
-              Generated by Lunava
-            </span>
+              ✦ ✦ ✦
+            </div>
           </div>
         </div>
       ),

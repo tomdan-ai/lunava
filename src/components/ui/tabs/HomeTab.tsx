@@ -97,24 +97,26 @@ export function HomeTab() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-6">
       {/* Hero Section */}
-      <div className="text-center space-y-4">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-          🎨 Lunava
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Create beautiful profile cards for any Farcaster user
-        </p>
-      </div>
+      {!user && (
+        <div className="text-center space-y-3 px-4 pt-2">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Lunava
+          </h1>
+          <p className="text-gray-400 text-sm">
+            Create stunning profile cards for any Farcaster user
+          </p>
+        </div>
+      )}
 
       {/* Search Form */}
       {!user && (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
+        <form onSubmit={handleSubmit} className="space-y-4 px-4">
+          <div className="space-y-3">
             <label
               htmlFor="username"
-              className="text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="text-sm font-semibold text-gray-300 tracking-wide"
             >
               Farcaster Username
             </label>
@@ -132,15 +134,15 @@ export function HomeTab() {
           <Button
             type="submit"
             disabled={loading || !username.trim()}
-            className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white py-3 px-4 rounded-lg font-semibold transition-all transform hover:scale-105"
+            className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white py-4 px-6 rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             {loading ? (
-              <div className="flex items-center justify-center space-x-2">
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="flex items-center justify-center space-x-3">
+                <div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
                 <span>Generating Card...</span>
               </div>
             ) : (
-              "🎨 Generate Profile Card"
+              "Generate Profile Card"
             )}
           </Button>
         </form>
@@ -148,8 +150,8 @@ export function HomeTab() {
 
       {/* Error State */}
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-          <p className="text-red-600 dark:text-red-400 text-sm text-center">
+        <div className="mx-4 p-4 bg-red-900/20 border border-red-500/30 rounded-2xl backdrop-blur-sm">
+          <p className="text-red-400 text-sm text-center font-medium">
             {error}
           </p>
         </div>
@@ -157,36 +159,36 @@ export function HomeTab() {
 
       {/* Success State - Show Profile Card */}
       {user && (
-        <div className="space-y-6">
+        <div className="space-y-5 px-4">
           <ProfileCard user={user} className="mx-auto" />
 
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row gap-3">
-              {/* Share Actions - Fixed to use correct props */}
-              <ShareButton
-                buttonText="📢 Share on Farcaster"
-                cast={{
-                  text: `Check out this beautiful profile card for @${user.username}! 🎨`,
-                  embeds: [`${APP_URL}/api/generate-card?username=${user.username}`],
-                }}
-                className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors"
-              />
-            </div>
+          <div className="space-y-3">
+            {/* Share Button */}
+            <ShareButton
+              buttonText="Share on Farcaster"
+              cast={{
+                text: `Check out this profile card for @${user.username}!`,
+                embeds: [`${APP_URL}/api/generate-card?username=${user.username}`],
+              }}
+              className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white py-4 px-6 rounded-xl font-bold transition-all shadow-lg shadow-blue-500/30"
+            />
 
             {/* Download Button */}
             <button
               onClick={downloadImage}
               disabled={downloadingImage}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+              className="w-full bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white py-4 px-6 rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg"
             >
               {downloadingImage ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
                   <span>Downloading...</span>
                 </>
               ) : (
                 <>
-                  <span>💾</span>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
                   <span>Download Image</span>
                 </>
               )}
@@ -195,7 +197,7 @@ export function HomeTab() {
             {/* Secondary Action */}
             <button
               onClick={() => setUser(null)}
-              className="w-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="w-full bg-gray-800/50 hover:bg-gray-800/70 text-gray-300 py-3 px-6 rounded-xl font-semibold transition-all border border-gray-700/50"
             >
               Generate Another Card
             </button>
